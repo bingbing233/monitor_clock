@@ -6,10 +6,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -52,19 +55,30 @@ import com.bing.monitorclock.ui.theme.StatusPaused
 import com.bing.monitorclock.ui.theme.StatusSuspected
 import com.bing.monitorclock.ui.theme.StatusUncertain
 
-/** 页面统一渐变背景。 */
+/**
+ * 页面统一渐变背景。
+ * 外层铺满整个窗口（含状态栏与导航栏区域），实现沉浸式延伸；
+ * 内层内容统一加系统栏 insets，所有页面的标题自动留出状态栏高度、底部内容不被手势条遮挡。
+ */
 @Composable
 fun AppBackground(content: @Composable () -> Unit) {
     Box(
         modifier = Modifier
-            .fillMaxWidth()
+            .fillMaxSize()
             .background(
                 Brush.verticalGradient(
                     colors = listOf(GradientStart, GradientEnd, GradientCoolStart, Color(0xFFF3F1FB)),
                     startY = 0f
                 )
             )
-    ) { content() }
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+        ) { content() }
+    }
 }
 
 /** 玻璃拟态卡片：半透明白 + 细边框。 */
